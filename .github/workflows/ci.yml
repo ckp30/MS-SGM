@@ -11,7 +11,15 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout (SHA-256 repo)
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin "${GITHUB_SHA}"
+          git checkout --progress --force FETCH_HEAD
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
