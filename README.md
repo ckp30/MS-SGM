@@ -224,7 +224,7 @@ bash scripts/install.sh --from-dist ./ms-sgm-<ver>-linux-x86_64-stub --user
 Jika release asset GitHub sudah dipublikasikan (nama asset sesuai `scripts/package.sh`), gunakan:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/<owner>/<repo>/main/scripts/install-release.sh | bash -s -- --repo <owner>/<repo> --user
+curl -fsSL https://raw.githubusercontent.com/<owner>/<repo>/master/scripts/install-release.sh | bash -s -- --repo <owner>/<repo> --user
 ```
 
 Contoh versi tertentu:
