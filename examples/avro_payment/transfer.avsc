@@ -1,0 +1,14 @@
+{
+  "type": "record",
+  "name": "Transfer",
+  "namespace": "msgm.demo",
+  "fields": [
+    {"name": "tx_id", "type": "long"},
+    {"name": "sender_account", "type": "string"},
+    {"name": "receiver_account", "type": "string"},
+    {"name": "amount_idr", "type": "long"},
+    {"name": "currency", "type": "string"},
+    {"name": "is_high_risk", "type": "boolean"},
+    {"name": "note", "type": ["null", "string"], "default": null}
+  ]
+}

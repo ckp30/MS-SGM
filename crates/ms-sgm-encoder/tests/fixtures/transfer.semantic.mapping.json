@@ -1,0 +1,12 @@
+{
+  "mode": "semantic",
+  "domain_policy": {
+    "default_domain": "ss",
+    "by_field": { "country": "gc", "is_vip": "gc", "tx_id": "ss", "amount_idr": "ss", "fee_idr": "ss" }
+  },
+  "load_fields": ["tx_id", "amount_idr", "fee_idr", "country", "is_vip"],
+  "comparisons": [
+    { "op": "cmp_eq", "field": "country", "const_utf8": "ID" },
+    { "op": "cmp_eq", "field": "is_vip",  "const_bool": true }
+  ]
+}

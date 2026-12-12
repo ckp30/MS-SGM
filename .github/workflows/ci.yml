@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Rust cache
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            . -> target
+
+      - name: Cargo test (host)
+        run: cargo test --manifest-path crates/ms-sgm-host/Cargo.toml
+
+      - name: Cargo test (encoder)
+        run: cargo test --manifest-path crates/ms-sgm-encoder/Cargo.toml
+
+      - name: Build stub binaries
+        run: |
+          MS_SGM_USE_EMP=0 cargo build --release --manifest-path crates/ms-sgm-host/Cargo.toml
+          MS_SGM_USE_EMP=0 cargo build --release --manifest-path crates/ms-sgm-encoder/Cargo.toml
+
+      - name: Fail-stop E2E harness
+        run: bash scripts/run_failstop_e2e.sh

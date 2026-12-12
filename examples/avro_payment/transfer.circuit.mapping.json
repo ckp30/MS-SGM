@@ -1,0 +1,5 @@
+{
+  "mode": "circuit-input",
+  "input_layout": { "circuit": "transfer_auth_v1", "n1": 1024, "n2": 0, "n3": 1 },
+  "pack_fields": ["tx_id","sender_account","receiver_account","amount_idr","currency","is_high_risk","note"]
+}

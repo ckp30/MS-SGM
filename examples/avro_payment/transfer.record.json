@@ -1,0 +1,9 @@
+{
+  "tx_id": 202612120050,
+  "sender_account": "BOB-001-778899",
+  "receiver_account": "ALICE-002-445566",
+  "amount_idr": 50000000,
+  "currency": "IDR",
+  "is_high_risk": false,
+  "note": {"string": "Bob transfer ke Alice 50jt"}
+}

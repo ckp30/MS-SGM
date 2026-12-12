@@ -1,0 +1,33 @@
+[package]
+name = "ms-sgm-host"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "MS-SGM v1.0 host: memory control, FFI bridge, and fail-stop orchestration"
+
+[features]
+default = ["emp-ffi"]
+# Link against the C++ EMP bridge (requires emp-tool/emp-ot/emp-ag2pc).
+emp-ffi = []
+# Build with stubbed crypto backend for local development without EMP deps.
+stub-crypto = []
+# Linux io_uring zero-copy transport backend.
+transport-uring = ["dep:io-uring"]
+
+[dependencies]
+zeroize.workspace = true
+thiserror.workspace = true
+log.workspace = true
+env_logger.workspace = true
+sha2 = "0.10"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+io-uring = { version = "0.7", optional = true }
+
+[build-dependencies]
+cc = "1"
+
+[[bin]]
+name = "ms-sgm-host"
+path = "src/main.rs"

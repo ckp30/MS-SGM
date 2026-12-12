@@ -1,0 +1,12 @@
+{
+  "tx_id": 202612120001,
+  "sender_account": "011-223344-5",
+  "receiver_account": "998-877665-4",
+  "amount_idr": 2500000,
+  "fee_idr": 2500,
+  "currency": "IDR",
+  "channel": "MOBILE",
+  "device_id": "dev-a1b2c3d4e5",
+  "otp_code": 482913,
+  "is_high_risk": false
+}

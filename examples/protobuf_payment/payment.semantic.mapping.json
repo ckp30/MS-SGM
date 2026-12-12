@@ -1,0 +1,24 @@
+{
+  "mode": "semantic",
+  "domain_policy": {
+    "default_domain": "ss",
+    "by_field": {
+      "is_high_risk": "gc",
+      "otp_code": "gc",
+      "device_id": "gc",
+      "amount_idr": "ss",
+      "fee_idr": "ss"
+    }
+  },
+  "load_fields": [
+    "tx_id",
+    "amount_idr",
+    "fee_idr",
+    "otp_code",
+    "is_high_risk"
+  ],
+  "comparisons": [
+    {"op": "cmp_eq", "field": "is_high_risk", "const_bool": false},
+    {"op": "cmp_eq", "field": "fee_idr", "const_u64": 2500}
+  ]
+}

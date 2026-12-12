@@ -1,0 +1,25 @@
+# MS-SGM (STUB) - development/plumbing image. NOT malicious-secure.
+# Build:  docker build -f Dockerfile.stub -t ms-sgm:stub .
+# Run:    docker run --rm ms-sgm:stub ms-sgm-host --version
+
+FROM rust:1.85-bookworm AS build
+RUN apt-get update && apt-get install -y --no-install-recommends cmake g++ pkg-config && rm -rf /var/lib/apt/lists/*
+WORKDIR /src
+COPY . .
+RUN MS_SGM_USE_EMP=0 cargo build --release --manifest-path crates/ms-sgm-host/Cargo.toml \
+ && MS_SGM_USE_EMP=0 cargo build --release --manifest-path crates/ms-sgm-encoder/Cargo.toml
+
+FROM debian:bookworm-slim
+RUN useradd -r -u 10001 mssgm
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates libstdc++6 && rm -rf /var/lib/apt/lists/*
+WORKDIR /opt/ms-sgm
+COPY --from=build /src/target/release/ms-sgm-host /usr/local/bin/ms-sgm-host
+COPY --from=build /src/target/release/stream_driver /usr/local/bin/stream_driver
+COPY --from=build /src/target/release/ms-sgm-encode /usr/local/bin/ms-sgm-encode
+COPY --from=build /src/circuits /opt/ms-sgm/circuits
+COPY --from=build /src/docs /opt/ms-sgm/docs
+COPY --from=build /src/README.md /opt/ms-sgm/README.md
+ENV MS_SGM_CIRCUIT_PATH=/opt/ms-sgm/circuits/mem_guard_block.txt
+USER mssgm
+ENTRYPOINT ["/usr/local/bin/ms-sgm-host"]
+CMD ["--help"]

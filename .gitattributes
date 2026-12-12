@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.rs text
+*.cpp text
+*.h text
+*.md text
+*.toml text
+*.yml text
+*.yaml text
+*.sh text eol=lf
+Makefile text eol=lf

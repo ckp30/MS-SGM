@@ -1,0 +1,11 @@
+{
+  "circuit": "circuits/mem_guard_block.txt",
+  "input_words_le": [
+    48879,
+    57005
+  ],
+  "mapping": "load_arg0_words_le_to_party_input_bits",
+  "n1": 32,
+  "n2": 32,
+  "n3": 33
+}

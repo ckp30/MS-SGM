@@ -1,0 +1,27 @@
+# MS-SGM (EMP) - TEMPLATE for malicious-secure build.
+# Requires EMP toolchain (emp-tool/emp-ot/emp-ag2pc) installed in the builder image.
+# This file is intentionally a template: adapt EMP_PREFIX/EMP_LIB_DIR/EMP_EXTRA_LIBS to your layout.
+
+FROM ubuntu:24.04 AS build
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates curl build-essential cmake pkg-config git libssl-dev \
+    && rm -rf /var/lib/apt/lists/*
+# Install Rust
+RUN curl https://sh.rustup.rs -sSf | sh -s -- -y --default-toolchain 1.85.0
+ENV PATH="/root/.cargo/bin:${PATH}"
+
+# TODO: install emp-tool / emp-ot / emp-ag2pc here (layout varies by distro).
+# Example:
+#   ENV EMP_PREFIX=/opt/emp
+#   RUN ... build/install EMP ...
+
+WORKDIR /src
+COPY . .
+# Adjust EMP_* vars to match your image.
+# RUN MS_SGM_USE_EMP=1 EMP_PREFIX=/opt/emp cargo build --release --manifest-path crates/ms-sgm-host/Cargo.toml
+# RUN MS_SGM_USE_EMP=0 cargo build --release --manifest-path crates/ms-sgm-encoder/Cargo.toml
+
+# FROM ubuntu:24.04
+# ... copy binaries + circuits + EMP runtime libs ...
+# ENV MS_SGM_CIRCUIT_PATH=/opt/ms-sgm/circuits/mem_guard_block.txt
+# ENTRYPOINT ["/usr/local/bin/ms-sgm-host"]

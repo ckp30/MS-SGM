@@ -1,0 +1,17 @@
+{
+  "package": "msgm.demo",
+  "message": "PaymentRequest",
+  "reject_unknown_fields": false,
+  "fields": [
+    {"tag": 1,  "name": "tx_id",            "type": "u64",  "nullable": false},
+    {"tag": 2,  "name": "sender_account",   "type": "utf8", "nullable": false, "max_bytes": 34},
+    {"tag": 3,  "name": "receiver_account", "type": "utf8", "nullable": false, "max_bytes": 34},
+    {"tag": 4,  "name": "amount_idr",       "type": "u64",  "nullable": false},
+    {"tag": 5,  "name": "fee_idr",          "type": "u32",  "nullable": false},
+    {"tag": 6,  "name": "currency",         "type": "utf8", "nullable": false, "max_bytes": 3},
+    {"tag": 7,  "name": "channel",          "type": "utf8", "nullable": false, "max_bytes": 16},
+    {"tag": 8,  "name": "device_id",        "type": "utf8", "nullable": false, "max_bytes": 64},
+    {"tag": 9,  "name": "otp_code",         "type": "u32",  "nullable": false},
+    {"tag": 10, "name": "is_high_risk",     "type": "bool", "nullable": false}
+  ]
+}

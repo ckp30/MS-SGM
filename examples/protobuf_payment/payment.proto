@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package msgm.demo;
+
+// PaymentRequest: pesan otorisasi pembayaran yang diproses lewat MS-SGM.
+// Di v1 adapter MS-SGM, pesan juga dimaterialisasi sebagai JSON object + schema
+// eksplisit (lihat payment.schema.json). File .proto ini adalah definisi kanonik.
+message PaymentRequest {
+  uint64 tx_id            = 1;  // ID transaksi unik
+  string sender_account   = 2;  // rekening pengirim
+  string receiver_account = 3;  // rekening penerima
+  uint64 amount_idr       = 4;  // nominal (IDR)
+  uint32 fee_idr          = 5;  // biaya (IDR)
+  string currency         = 6;  // kode mata uang (mis. IDR)
+  string channel          = 7;  // MOBILE/WEB/ATM
+  string device_id        = 8;  // ID perangkat (sensitif)
+  uint32 otp_code         = 9;  // OTP (sensitif)
+  bool   is_high_risk     = 10; // flag risiko
+}
+
+message PaymentReceipt {
+  uint64 tx_id = 1;
+  string status = 2;                // OK / ERROR
+  string mode = 3;                  // circuit-input / semantic
+  string schema_hash_hex = 4;
+  string input_commitment_hex = 5;
+  uint32 instr_count = 6;
+  uint32 block_count = 7;
+  string engine_note = 8;
+}
+
+// gRPC service: gateway menerima PaymentRequest (protobuf) lalu memprosesnya
+// melalui pipeline MS-SGM (encode -> .msgm -> stream_driver).
+service PaymentAuthorization {
+  rpc Authorize(PaymentRequest) returns (PaymentReceipt);
+}

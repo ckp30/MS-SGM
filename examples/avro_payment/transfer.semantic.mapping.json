@@ -1,0 +1,8 @@
+{
+  "mode": "semantic",
+  "domain_policy": { "default_domain": "ss", "by_field": { "is_high_risk": "gc", "amount_idr": "ss" } },
+  "load_fields": ["tx_id","amount_idr","currency","is_high_risk"],
+  "comparisons": [
+    {"op": "cmp_eq", "field": "is_high_risk", "const_bool": false}
+  ]
+}

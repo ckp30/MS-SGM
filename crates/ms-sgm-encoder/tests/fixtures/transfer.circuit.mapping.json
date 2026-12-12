@@ -1,0 +1,10 @@
+{
+  "mode": "circuit-input",
+  "input_layout": {
+    "circuit": "circuits/mem_guard_block.txt",
+    "n1": 32, "n2": 32, "n3": 33,
+    "mapping": "load_arg0_words_le_to_party_input_bits"
+  },
+  "pack_fields": ["tx_id"],
+  "pack_as": "u32_le_words"
+}

@@ -1,0 +1,29 @@
+{
+  "transaction_id": "TX-2026-00012345",
+  "timestamp_utc": "2026-12-11T14:30:00Z",
+  "channel": "mobile-banking",
+  "sender": {
+    "account_id": "011-223344-5",
+    "account_name": "BUDI SANTOSO",
+    "bank_code": "014"
+  },
+  "receiver": {
+    "account_id": "998-877665-4",
+    "account_name": "SARI DEWI",
+    "bank_code": "009"
+  },
+  "amount": {
+    "currency": "IDR",
+    "value": 2500000
+  },
+  "fee": {
+    "currency": "IDR",
+    "value": 2500
+  },
+  "note": "Pembayaran invoice #INV-7781",
+  "nonce": "c7f3a91d4b2e6f0081a2",
+  "auth": {
+    "pin_hash": "9f86d081884c7d659a2feaa0c55ad015",
+    "device_id": "DEV-ANDR-77A1"
+  }
+}

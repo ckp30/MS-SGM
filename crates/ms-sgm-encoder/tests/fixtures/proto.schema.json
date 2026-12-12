@@ -1,0 +1,12 @@
+{
+  "package": "demo",
+  "message": "Transfer",
+  "reject_unknown_fields": false,
+  "fields": [
+    {"tag":1,"name":"tx_id","type":"u32","nullable":false},
+    {"tag":2,"name":"amount_idr","type":"u64","nullable":false},
+    {"tag":3,"name":"fee_idr","type":"u32","nullable":false},
+    {"tag":4,"name":"country","type":"utf8","nullable":false,"max_bytes":2},
+    {"tag":5,"name":"is_vip","type":"bool","nullable":false}
+  ]
+}

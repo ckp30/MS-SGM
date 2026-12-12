@@ -1,0 +1,6 @@
+{
+  "query": "SELECT tx_id, amount_idr, fee_idr, country, is_vip FROM transfers ORDER BY tx_id",
+  "rows": [
+    {"tx_id": 1001, "amount_idr": 50000, "fee_idr": 2500, "country": "ID", "is_vip": true}
+  ]
+}

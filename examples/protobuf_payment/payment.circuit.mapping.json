@@ -1,0 +1,21 @@
+{
+  "mode": "circuit-input",
+  "input_layout": {
+    "circuit": "payment_authorize_v1",
+    "n1": 1024,
+    "n2": 0,
+    "n3": 1
+  },
+  "pack_fields": [
+    "tx_id",
+    "sender_account",
+    "receiver_account",
+    "amount_idr",
+    "fee_idr",
+    "currency",
+    "channel",
+    "device_id",
+    "otp_code",
+    "is_high_risk"
+  ]
+}

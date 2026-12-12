@@ -1,0 +1,15 @@
+{
+  "format": "csv",
+  "version": 1,
+  "has_header": true,
+  "delimiter": ",",
+  "record_order": "as-is",
+  "null_policy": "error",
+  "fields": [
+    { "name": "tx_id",      "type": "u32",  "nullable": false },
+    { "name": "amount_idr", "type": "u64",  "nullable": false },
+    { "name": "fee_idr",    "type": "u32",  "nullable": false },
+    { "name": "country",    "type": "utf8", "nullable": false, "max_bytes": 2 },
+    { "name": "is_vip",     "type": "bool", "nullable": false }
+  ]
+}
